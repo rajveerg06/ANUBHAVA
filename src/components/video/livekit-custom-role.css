@@ -1,0 +1,381 @@
+/* Role-based layout styles */
+
+.role-based-focus-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.role-based-focus-layout .lk-focus-layout {
+  flex: 1;
+}
+
+.minimized-participants {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: calc(100% - 200px);
+  overflow-y: auto;
+  z-index: 10;
+}
+
+.minimized-tile {
+  width: 120px;
+  height: 90px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--background));
+}
+
+.minimized-tile .lk-participant-tile {
+  width: 100%;
+  height: 100%;
+}
+
+/* Swamiji split layout */
+.swamiji-split-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.swamiji-main-grid {
+  flex: 1;
+  width: 100%;
+}
+
+.swamiji-main-grid .lk-grid-layout {
+  width: 100%;
+  height: 100%;
+}
+
+/* Collaborative layout for multiple Swamijis */
+.collab-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0; /* Remove any gap between sections */
+}
+
+.collab-swamijis {
+  flex: 3; /* Swamijis take 3/4 of the space */
+  width: 100%;
+  border-bottom: 2px solid hsl(var(--border));
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--background)));
+  min-height: 0; /* Allow shrinking */
+}
+
+.collab-swamijis .lk-grid-layout {
+  width: 100%;
+  height: 100%;
+}
+
+.collab-others {
+  flex: 1; /* Other participants take 1/4 of the space */
+  width: 100%;
+  min-height: 0; /* Allow shrinking */
+  overflow-y: auto;
+  background: hsl(var(--muted) / 0.3);
+}
+
+.collab-others .lk-grid-layout {
+  width: 100%;
+  height: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)) !important;
+  gap: 0 !important;
+}
+
+.collab-others .lk-participant-tile {
+  min-height: 80px !important;
+  max-height: 120px !important;
+}
+
+/* New responsive two-row video layout */
+.collab-video-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--background));
+}
+
+/* Upper section - Swamiji videos (full height) */
+.collab-upper-section {
+  flex: 1; /* Full height since no lower section */
+  width: 100%;
+  padding: 8px;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.05), hsl(var(--background)));
+  min-height: 0; /* Allow shrinking */
+}
+
+.collab-swamiji-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-rows: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+/* Dynamic grid layouts for different participant counts */
+.collab-grid-2x2 .collab-swamiji-grid {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 16px !important;
+  padding: 8px !important;
+}
+
+.collab-grid-3x2 .collab-swamiji-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 12px !important;
+  padding: 8px !important;
+}
+
+.collab-grid-3x3 .collab-swamiji-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  gap: 10px !important;
+  padding: 6px !important;
+}
+
+.collab-grid-4x3 .collab-swamiji-grid {
+  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  gap: 8px !important;
+  padding: 4px !important;
+}
+
+.collab-video-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: hsl(var(--card));
+  box-shadow: 0 4px 12px hsl(var(--shadow) / 0.15);
+  transition: all 0.2s ease-in-out;
+  min-height: 120px;
+}
+
+.collab-video-tile:hover {
+  box-shadow: 0 6px 20px hsl(var(--shadow) / 0.25);
+  transform: translateY(-2px);
+}
+
+.collab-video-tile .lk-participant-tile {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.collab-video-tile video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+}
+
+/* Lower section - Other participants (50% height) */
+.collab-lower-section {
+  flex: 1; /* 50% height */
+  width: 100%;
+  padding: 8px;
+  background: hsl(var(--muted) / 0.2);
+  min-height: 0; /* Allow shrinking */
+}
+
+.collab-others-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-rows: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .minimized-participants {
+    bottom: 60px;
+    right: 10px;
+  }
+
+  .minimized-tile {
+    width: 80px;
+    height: 60px;
+  }
+
+  .collab-swamijis {
+    flex: 2; /* On mobile, swamijis take 2/3 */
+  }
+
+  .collab-others {
+    flex: 1; /* Other participants take 1/3 */
+    max-height: 150px;
+  }
+
+  .collab-others .lk-grid-layout {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)) !important;
+  }
+
+  .collab-others .lk-participant-tile {
+    min-height: 60px !important;
+    max-height: 80px !important;
+  }
+
+  /* Mobile responsive adjustments for new layout */
+  .collab-upper-section {
+    flex: 1; /* Keep 50% on mobile */
+    padding: 4px;
+  }
+
+  .collab-lower-section {
+    flex: 1; /* Keep 50% on mobile */
+    padding: 4px;
+  }
+
+  .collab-swamiji-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+
+  .collab-others-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 6px;
+  }
+
+  .collab-video-tile {
+    border-radius: 8px;
+    min-height: 90px;
+  }
+
+  .collab-video-tile video {
+    border-radius: 8px !important;
+  }
+}
+
+/* Standalone Two-Row Video Layout Component */
+.two-row-video-layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: hsl(var(--background));
+}
+
+/* Upper section - Swamiji videos (50% height) */
+.video-upper-section {
+  flex: 1; /* 50% height */
+  width: 100%;
+  padding: 8px;
+  background: linear-gradient(135deg, hsl(var(--primary) / 0.05), hsl(var(--background)));
+  border-bottom: 1px solid hsl(var(--border));
+  min-height: 0; /* Allow shrinking */
+}
+
+.video-swamiji-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-rows: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+/* Lower section - Other participants (50% height) */
+.video-lower-section {
+  flex: 1; /* 50% height */
+  width: 100%;
+  padding: 8px;
+  background: hsl(var(--muted) / 0.2);
+  min-height: 0; /* Allow shrinking */
+}
+
+.video-others-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-rows: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  overflow-y: auto;
+  padding: 4px;
+}
+
+.video-tile {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: hsl(var(--card));
+  box-shadow: 0 4px 12px hsl(var(--shadow) / 0.15);
+  transition: all 0.2s ease-in-out;
+  min-height: 120px;
+}
+
+.video-tile:hover {
+  box-shadow: 0 6px 20px hsl(var(--shadow) / 0.25);
+  transform: translateY(-2px);
+}
+
+.video-tile .lk-participant-tile {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.video-tile video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 12px !important;
+}
+
+/* Mobile responsive adjustments for standalone component */
+@media (max-width: 768px) {
+  .video-upper-section,
+  .video-lower-section {
+    padding: 4px;
+  }
+
+  .video-swamiji-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+  }
+
+  .video-others-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-rows: repeat(auto-fit, minmax(90px, 1fr));
+    gap: 6px;
+  }
+
+  .video-tile {
+    border-radius: 8px;
+    min-height: 90px;
+  }
+
+  .video-tile video {
+    border-radius: 8px !important;
+  }
+}

@@ -1,0 +1,2598 @@
+/* LiveKit Custom Styling - Spiritual Theme Integration */
+
+/* Ensure LiveKit components respect container bounds */
+.lk-room-container,
+.lk-video-conference,
+.lk-grid-layout,
+.lk-focus-layout {
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Video conference container */
+.lk-video-conference {
+  position: relative !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+/* Hide participant name labels in video tiles ONLY */
+.lk-participant-metadata,
+.lk-participant-metadata-item,
+.lk-participant-tile .lk-participant-name {
+  display: none !important;
+}
+
+/* Icon-only buttons - hide text labels */
+.lk-button > span:not(.lk-button-icon) {
+  display: none !important;
+}
+
+/* Revert button sizing: keep buttons flexible and closer to defaults */
+.lk-control-bar button {
+  padding: 0.5rem !important;
+  height: auto !important;
+  min-width: 0 !important;
+}
+
+/* Destructive button styling (Exit Meeting) */
+.lk-button-destructive {
+  background: hsl(var(--destructive)) !important;
+  color: hsl(var(--destructive-foreground)) !important;
+  border: 2px solid hsl(var(--destructive)) !important;
+  transition: all 0.2s ease !important;
+}
+
+.lk-button-destructive:hover {
+  background: hsl(var(--destructive) / 0.9) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 12px hsl(var(--destructive) / 0.4) !important;
+}
+
+.lk-button-destructive:active {
+  transform: scale(0.98) !important;
+}
+
+/* Chat Container - Hidden by default */
+.lk-chat {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 60px !important; /* Updated from 72px */
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  z-index: 20 !important;
+  display: none !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+/* Show chat when data-chat-open is true */
+[data-chat-open="true"] .lk-chat {
+  display: flex !important;
+}
+
+/* Custom Chat Panel Wrapper - Matches Participants Structure */
+.lk-chat-panel-wrapper {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 60px !important; /* Updated from 72px */
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  z-index: 20 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* Hide chat panel when closed */
+.lk-chat-panel-wrapper.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.lk-chat-panel-header {
+  background: hsl(var(--background)) !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  padding: 1rem !important;
+  display: flex !important;
+  width: 380px !important;
+  max-width: 380px !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ensure chat header has fixed width matching panel and stable layout */
+.lk-chat-panel-header {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lk-chat-panel-header h3 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+  margin: 0 !important;
+}
+
+.lk-chat-panel-header button {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: hsl(var(--foreground)) !important;
+  flex-shrink: 0 !important;
+}
+
+.lk-chat-panel-header button:hover {
+  background: hsl(var(--muted)) !important;
+}
+
+.lk-chat-panel-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+/* Force chat area and internal LiveKit chat to occupy full height */
+.lk-chat-panel-content,
+.lk-chat-panel-content .lk-chat,
+.lk-chat-messages {
+  height: 100% !important;
+}
+
+/* Participant list fixed width (sidebar) */
+.lk-participant-list {
+  width: 260px !important;
+  max-width: 260px !important;
+  min-width: 200px !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure participant header/sections inside the list respect width */
+.lk-participant-list .lk-participant,
+.lk-participant-list .lk-participant-header {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Top tabs (Participants / Chat) - ensure equal widths for the two tabs */
+.lk-chat-header,
+.chat-tabs,
+.panel-tabs,
+.top-tabs,
+.lk-top-tabs,
+.lk-chat-panel-wrapper > .tabs {
+  display: flex !important;
+  width: 100% !important;
+}
+.lk-chat-header > *,
+.chat-tabs > *,
+.panel-tabs > *,
+.top-tabs > *,
+.lk-top-tabs > *,
+.lk-chat-panel-wrapper > .tabs > * {
+  flex: 1 1 0 !important;
+  text-align: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Chat messages container should grow, and the form should stick to the bottom */
+.lk-chat-panel-content {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.lk-chat-messages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+/* Ensure the send button does not get overlapped and stays visible */
+.lk-chat-form button {
+  z-index: 21 !important;
+}
+
+.lk-chat-panel-content .lk-chat {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Chat Header - Hidden (using custom ChatPanel header instead) */
+.lk-chat-header {
+  display: none !important;
+}
+
+/* Chat Messages Container */
+.lk-chat-messages {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 0.5rem !important; /* Reduced from 1rem to 0.5rem */
+  min-height: 0 !important;
+}
+
+/* Chat Messages - Standard chat layout: My messages on RIGHT, others on LEFT */
+.lk-chat-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 0 !important;
+  margin-bottom: 0.05rem !important;
+  width: 100% !important;
+}
+
+/* Local participant messages (MY messages aligned RIGHT) */
+.lk-chat-entry.lk-local-participant {
+  align-items: flex-end !important; /* My messages on RIGHT */
+}
+
+/* Visual indicators for message direction */
+.lk-chat-entry:not(.lk-local-participant) .lk-participant-name {
+  text-align: left !important;
+}
+
+.lk-chat-entry.lk-local-participant .lk-participant-name {
+  text-align: right !important;
+  justify-content: flex-end !important; /* Align name and role label to the right for local messages */
+}
+
+/* Show sender name */
+.lk-chat-entry .lk-meta-data {
+  font-size: 0.75rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+  margin-bottom: 0.125rem !important; /* Reduced from 0.25rem to 0.125rem */
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Ensure participant names in chat are visible */
+.lk-chat-entry .lk-participant-name {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.lk-chat-entry .lk-message-body {
+  background: #faf7f2 !important;
+  color: #2d1c0b !important;
+  border-radius: 1.25rem !important;
+  padding: 0.45rem 1rem !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07), 0 1.5px 4px rgba(0,0,0,0.04) !important;
+  max-width: 70% !important;
+  min-width: 2.5rem !important;
+  word-break: break-word !important;
+  border: 2px solid #a05a4a !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.05rem !important;
+  margin-top: 0.05rem !important;
+  transition: box-shadow 0.2s;
+}
+
+/* Local participant message styling - more distinct */
+.lk-chat-entry.lk-local-participant .lk-message-body {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--accent)) !important;
+  border-radius: 0.75rem 0.75rem 0.25rem 0.75rem !important; /* Different corner radius */
+}
+
+/* Force local styling for messages that should be local (additional safeguard) */
+.lk-chat-entry.lk-local-participant {
+  justify-content: flex-end !important;
+  align-items: flex-end !important;
+}
+
+.lk-chat-entry.lk-local-participant .lk-message-body {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--accent)) !important;
+  border-radius: 0.75rem 0.75rem 0.25rem 0.75rem !important;
+}
+
+/* Nuclear option: Override any message styling for local messages */
+
+
+.lk-chat-entry.lk-local-participant .lk-message-body,
+.lk-chat-entry[data-local="true"] .lk-message-body {
+  background: #f9f6f0 !important;
+  color: #2d1c0b !important;
+  border: 2px solid #a05a4a !important;
+  border-radius: 1.25rem !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  box-shadow: 0 2px 8px rgba(160,90,74,0.08), 0 1.5px 4px rgba(160,90,74,0.04) !important;
+}
+
+/* Role labels for chat messages */
+.lk-participant-name {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+}
+
+.lk-participant-name .participant-name-text {
+  flex: 1 !important;
+  font-weight: 500 !important;
+}
+
+.lk-participant-name .you-prefix {
+  font-weight: 600 !important;
+  color: hsl(var(--accent-foreground)) !important;
+  flex-shrink: 0 !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label,
+.lk-chat-entry .role-label {
+  display: inline-block !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.025em !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Role label positioning: same side as message alignment */
+.lk-chat-entry.lk-local-participant .role-label {
+  margin-left: auto !important; /* Push to right for local messages (same as message alignment) */
+}
+
+.lk-chat-entry:not(.lk-local-participant) .role-label {
+  order: -1 !important; /* Role label first for non-local messages (same as message alignment) */
+  margin-right: 0.25rem !important;
+}
+
+/* Prevent duplicate image displays in chat messages */
+.lk-chat-entry .lk-message-body img {
+  display: inline-block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.25rem !important;
+}
+
+/* Ensure attachments don't get duplicated */
+.lk-chat-entry .lk-message-attachment,
+.lk-chat-entry .lk-message-body .lk-message-attachment {
+  display: block !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Prevent multiple instances of the same image */
+.lk-chat-entry .lk-message-body img:nth-child(n+2) {
+  display: none !important;
+}
+
+
+/* Timestamp styling - appears after message */
+.message-timestamp, .lk-timestamp {
+  font-size: 0.85rem !important;
+  color: #a05a4a !important;
+  margin-top: 0.05rem !important;
+  margin-bottom: 0.05rem !important;
+  display: block !important;
+  text-align: right !important;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+  opacity: 0.85 !important;
+  min-height: 1.1em !important;
+}
+
+/* Local message timestamps (right-aligned) */
+.lk-chat-entry.lk-local-participant .message-timestamp {
+  text-align: right !important;
+}
+
+/* Legacy timestamp styling */
+.lk-timestamp {
+  font-size: 0.7rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+  margin-top: 0.125rem !important;
+  display: block !important;
+  text-align: left !important; /* Default for non-local messages */
+}
+
+/* Local message timestamps (right-aligned) */
+.lk-chat-entry.lk-local-participant .lk-timestamp {
+  text-align: right !important;
+}
+
+/* Role-specific colors */
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.swamiji,
+.role-label.swamiji {
+  background: linear-gradient(135deg, #FFD700, #FFA500) !important;
+  color: #000 !important;
+  border: 2px solid #FFD700 !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.organization-admin,
+.role-label.organization-admin {
+  background: linear-gradient(135deg, #FF6B6B, #EE5A24) !important;
+  color: #fff !important;
+  border: 2px solid #FF6B6B !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.facilitator,
+.role-label.facilitator {
+  background: linear-gradient(135deg, #4ECDC4, #44A08D) !important;
+  color: #fff !important;
+  border: 2px solid #4ECDC4 !important;
+}
+
+/* Chat Input Form - Full width input */
+.lk-chat-form {
+  padding: 0.75rem !important; /* Reduced from 1rem to 0.75rem */
+  border-top: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--background)) !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  flex-shrink: 0 !important;
+  margin-top: auto !important;
+  width: 100% !important;
+}
+
+.lk-chat-form input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: hsl(var(--background)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  width: 100% !important;
+}
+
+.lk-chat-form input:focus {
+  outline: none !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2) !important;
+}
+
+.lk-chat-form button {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.2s !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  min-width: fit-content !important;
+}
+
+.lk-chat-form button:hover {
+  background: hsl(var(--primary) / 0.9) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Participants List */
+.lk-participant-list {
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+}
+
+.lk-participant {
+  padding: 0.75rem 1rem !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.lk-participant:hover {
+  background: hsl(var(--muted)) !important;
+}
+
+/* Hide default control bar from VideoConference */
+.lk-video-conference .lk-control-bar {
+  display: none !important;
+}
+
+/* LiveKit Custom Styling - Spiritual Theme Integration */
+
+/* Ensure LiveKit components respect container bounds */
+.lk-room-container,
+.lk-video-conference,
+.lk-grid-layout,
+.lk-focus-layout {
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  max-height: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Video conference container */
+.lk-video-conference {
+  position: relative !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+}
+
+/* Hide participant name labels in video tiles ONLY */
+.lk-participant-metadata,
+.lk-participant-metadata-item,
+.lk-participant-tile .lk-participant-name {
+  display: none !important;
+}
+
+/* Icon-only buttons - hide text labels */
+.lk-button > span:not(.lk-button-icon) {
+  display: none !important;
+}
+
+/* Revert button sizing: keep buttons flexible and closer to defaults */
+.lk-control-bar button {
+  padding: 0.5rem !important;
+  height: auto !important;
+  min-width: 0 !important;
+}
+
+/* Chat Container - Hidden by default */
+.lk-chat {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 60px !important; /* Updated from 72px */
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  z-index: 20 !important;
+  display: none !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+}
+
+/* Show chat when data-chat-open is true */
+[data-chat-open="true"] .lk-chat {
+  display: flex !important;
+}
+
+/* Custom Chat Panel Wrapper - Matches Participants Structure */
+.lk-chat-panel-wrapper {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 60px !important; /* Updated from 72px */
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  z-index: 20 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* Hide chat panel when closed */
+.lk-chat-panel-wrapper.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.lk-chat-panel-header {
+  background: hsl(var(--background)) !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  padding: 1rem !important;
+  display: flex !important;
+  width: 380px !important;
+  max-width: 380px !important;
+  align-items: center !important;
+  gap: 1rem !important;
+  flex-shrink: 0 !important;
+}
+
+/* Ensure chat header has fixed width matching panel and stable layout */
+.lk-chat-panel-header {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lk-chat-panel-header h3 {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+  margin: 0 !important;
+}
+
+.lk-chat-panel-header button {
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  color: hsl(var(--foreground)) !important;
+  flex-shrink: 0 !important;
+}
+
+.lk-chat-panel-header button:hover {
+  background: hsl(var(--muted)) !important;
+}
+
+.lk-chat-panel-content {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+/* Force chat area and internal LiveKit chat to occupy full height */
+.lk-chat-panel-content,
+.lk-chat-panel-content .lk-chat,
+.lk-chat-messages {
+  height: 100% !important;
+}
+
+/* Participant list fixed width (sidebar) */
+.lk-participant-list {
+  width: 260px !important;
+  max-width: 260px !important;
+  min-width: 200px !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure participant header/sections inside the list respect width */
+.lk-participant-list .lk-participant,
+.lk-participant-list .lk-participant-header {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Top tabs (Participants / Chat) - ensure equal widths for the two tabs */
+.lk-chat-header,
+.chat-tabs,
+.panel-tabs,
+.top-tabs,
+.lk-top-tabs,
+.lk-chat-panel-wrapper > .tabs {
+  display: flex !important;
+  width: 100% !important;
+}
+.lk-chat-header > *,
+.chat-tabs > *,
+.panel-tabs > *,
+.top-tabs > *,
+.lk-top-tabs > *,
+.lk-chat-panel-wrapper > .tabs > * {
+  flex: 1 1 0 !important;
+  text-align: center !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Chat messages container should grow, and the form should stick to the bottom */
+.lk-chat-panel-content {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.lk-chat-messages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+}
+
+/* Ensure the send button does not get overlapped and stays visible */
+.lk-chat-form button {
+  z-index: 21 !important;
+}
+
+.lk-chat-panel-content .lk-chat {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  bottom: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Chat Header - Hidden (using custom ChatPanel header instead) */
+.lk-chat-header {
+  display: none !important;
+}
+
+/* Chat Messages Container */
+.lk-chat-messages {
+  flex: 1 !important;
+  overflow-y: auto !important;
+  padding: 0.5rem !important; /* Reduced from 1rem to 0.5rem */
+  min-height: 0 !important;
+}
+
+/* Chat Messages - Standard chat layout: My messages on RIGHT, others on LEFT */
+.lk-chat-entry {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  padding: 0 !important;
+  margin-bottom: 0.05rem !important;
+  width: 100% !important;
+}
+
+/* Local participant messages (MY messages aligned RIGHT) */
+.lk-chat-entry.lk-local-participant {
+  align-items: flex-end !important; /* My messages on RIGHT */
+}
+
+/* Visual indicators for message direction */
+.lk-chat-entry:not(.lk-local-participant) .lk-participant-name {
+  text-align: left !important;
+}
+
+.lk-chat-entry.lk-local-participant .lk-participant-name {
+  text-align: right !important;
+  justify-content: flex-end !important; /* Align name and role label to the right for local messages */
+}
+
+/* Show sender name */
+.lk-chat-entry .lk-meta-data {
+  font-size: 0.75rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+  margin-bottom: 0.125rem !important; /* Reduced from 0.25rem to 0.125rem */
+  display: block !important;
+  width: 100% !important;
+}
+
+/* Ensure participant names in chat are visible */
+.lk-chat-entry .lk-participant-name {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.lk-chat-entry .lk-message-body {
+  background: #faf7f2 !important;
+  color: #2d1c0b !important;
+  border-radius: 1.25rem !important;
+  padding: 0.45rem 1rem !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07), 0 1.5px 4px rgba(0,0,0,0.04) !important;
+  max-width: 70% !important;
+  min-width: 2.5rem !important;
+  word-break: break-word !important;
+  border: 2px solid #a05a4a !important;
+  font-size: 1rem !important;
+  margin-bottom: 0.05rem !important;
+  margin-top: 0.05rem !important;
+  transition: box-shadow 0.2s;
+}
+
+/* Local participant message styling - more distinct */
+.lk-chat-entry.lk-local-participant .lk-message-body {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--accent)) !important;
+  border-radius: 0.75rem 0.75rem 0.25rem 0.75rem !important; /* Different corner radius */
+}
+
+/* Force local styling for messages that should be local (additional safeguard) */
+.lk-chat-entry.lk-local-participant {
+  justify-content: flex-end !important;
+  align-items: flex-end !important;
+}
+
+.lk-chat-entry.lk-local-participant .lk-message-body {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  border: 2px solid hsl(var(--accent)) !important;
+  border-radius: 0.75rem 0.75rem 0.25rem 0.75rem !important;
+}
+
+/* Nuclear option: Override any message styling for local messages */
+
+
+.lk-chat-entry.lk-local-participant .lk-message-body,
+.lk-chat-entry[data-local="true"] .lk-message-body {
+  background: #f9f6f0 !important;
+  color: #2d1c0b !important;
+  border: 2px solid #a05a4a !important;
+  border-radius: 1.25rem !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  box-shadow: 0 2px 8px rgba(160,90,74,0.08), 0 1.5px 4px rgba(160,90,74,0.04) !important;
+}
+
+/* Role labels for chat messages */
+.lk-participant-name {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  gap: 0.5rem !important;
+}
+
+.lk-participant-name .participant-name-text {
+  flex: 1 !important;
+  font-weight: 500 !important;
+}
+
+.lk-participant-name .you-prefix {
+  font-weight: 600 !important;
+  color: hsl(var(--accent-foreground)) !important;
+  flex-shrink: 0 !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label,
+.lk-chat-entry .role-label {
+  display: inline-block !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  padding: 0.125rem 0.375rem !important;
+  border-radius: 0.25rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.025em !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+  z-index: 10 !important;
+}
+
+/* Role label positioning: same side as message alignment */
+.lk-chat-entry.lk-local-participant .role-label {
+  margin-left: auto !important; /* Push to right for local messages (same as message alignment) */
+}
+
+.lk-chat-entry:not(.lk-local-participant) .role-label {
+  order: -1 !important; /* Role label first for non-local messages (same as message alignment) */
+  margin-right: 0.25rem !important;
+}
+
+/* Prevent duplicate image displays in chat messages */
+.lk-chat-entry .lk-message-body img {
+  display: inline-block !important;
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: 0.25rem !important;
+}
+
+/* Ensure attachments don't get duplicated */
+.lk-chat-entry .lk-message-attachment,
+.lk-chat-entry .lk-message-body .lk-message-attachment {
+  display: block !important;
+  margin-top: 0.5rem !important;
+}
+
+/* Prevent multiple instances of the same image */
+.lk-chat-entry .lk-message-body img:nth-child(n+2) {
+  display: none !important;
+}
+
+/* Timestamp styling - appears after message */
+.message-timestamp, .lk-timestamp {
+  font-size: 0.85rem !important;
+  color: #a05a4a !important;
+  margin-top: 0.05rem !important;
+  margin-bottom: 0.05rem !important;
+  display: block !important;
+  text-align: right !important;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+  opacity: 0.85 !important;
+  min-height: 1.1em !important;
+}
+
+/* Local message timestamps (right-aligned) */
+.lk-chat-entry.lk-local-participant .message-timestamp {
+  text-align: right !important;
+}
+
+/* Legacy timestamp styling */
+.lk-timestamp {
+  font-size: 0.7rem !important;
+  color: hsl(var(--muted-foreground)) !important;
+  margin-top: 0.125rem !important;
+  display: block !important;
+  text-align: left !important; /* Default for non-local messages */
+}
+
+/* Local message timestamps (right-aligned) */
+.lk-chat-entry.lk-local-participant .lk-timestamp {
+  text-align: right !important;
+}
+
+/* Role-specific colors */
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.swamiji,
+.role-label.swamiji {
+  background: linear-gradient(135deg, #FFD700, #FFA500) !important;
+  color: #000 !important;
+  border: 2px solid #FFD700 !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.organization-admin,
+.role-label.organization-admin {
+  background: linear-gradient(135deg, #FF6B6B, #EE5A24) !important;
+  color: #fff !important;
+  border: 2px solid #FF6B6B !important;
+}
+
+.lk-chat-messages .lk-chat-entry .lk-participant-name .role-label.facilitator,
+.role-label.facilitator {
+  background: linear-gradient(135deg, #4ECDC4, #44A08D) !important;
+  color: #fff !important;
+  border: 2px solid #4ECDC4 !important;
+}
+
+/* Chat Input Form - Full width input */
+.lk-chat-form {
+  padding: 0.75rem !important; /* Reduced from 1rem to 0.75rem */
+  border-top: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--background)) !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  flex-shrink: 0 !important;
+  margin-top: auto !important;
+  width: 100% !important;
+}
+
+.lk-chat-form input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  background: hsl(var(--background)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  width: 100% !important;
+}
+
+.lk-chat-form input:focus {
+  outline: none !important;
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.2) !important;
+}
+
+.lk-chat-form button {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  border-radius: 0.5rem !important;
+  padding: 0.5rem 1rem !important;
+  transition: all 0.2s !important;
+  flex-shrink: 0 !important;
+  border: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  min-width: fit-content !important;
+}
+
+.lk-chat-form button:hover {
+  background: hsl(var(--primary) / 0.9) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Participants List */
+.lk-participant-list {
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+}
+
+.lk-participant {
+  padding: 0.75rem 1rem !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.lk-participant:hover {
+  background: hsl(var(--muted)) !important;
+}
+
+/* Hide default control bar from VideoConference */
+.lk-video-conference .lk-control-bar {
+  display: none !important;
+}
+
+/* ===== IMPROVED CONTROL BAR STYLING ===== */
+
+/* Custom Control Bar - Optimized spacing and layout */
+.lk-control-bar {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.75rem !important; /* Maintain adequate spacing between buttons */
+  background: hsl(var(--background) / 0.95) !important;
+  backdrop-filter: blur(8px) !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  padding: 0.75rem 1rem !important; /* Balanced padding */
+  min-height: 60px !important; /* Slightly reduced but functional */
+  flex-wrap: nowrap !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 40 !important;
+  pointer-events: auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.lk-control-bar > * {
+  flex-shrink: 0 !important;
+}
+
+/* Control buttons - ensure LiveKit TrackToggle functionality */
+.lk-control-bar button,
+.lk-button {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-radius: 0.5rem !important;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  margin: 0 !important;
+  padding: 0.5rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  border: none !important;
+  font-size: 1.125rem !important;
+  position: relative !important; /* Ensure proper positioning */
+  z-index: 1 !important; /* Ensure buttons are above background */
+}
+
+/* Ensure TrackToggle buttons work properly */
+.lk-control-bar button[data-lk-source="microphone"],
+.lk-control-bar button[data-lk-source="camera"],
+.lk-control-bar button[data-lk-audio-toggle],
+.lk-control-bar button[data-lk-video-toggle] {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+}
+
+/* Fix any potential overlap issues */
+.lk-control-bar button:active,
+.lk-control-bar button:focus {
+  outline: 2px solid hsl(var(--primary)) !important;
+  outline-offset: 2px !important;
+}
+
+.lk-control-pair {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0 !important; /* No gap between paired button and trigger */
+  border-radius: 0.5rem !important;
+  overflow: hidden !important;
+  padding: 0 !important; /* Remove padding that might interfere */
+  background: transparent !important; /* Ensure transparent background */
+}
+
+.lk-device-trigger {
+  min-width: 36px !important; /* Appropriate size for dropdown trigger */
+  height: 44px !important;
+  padding: 0 0.35rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+}
+
+.lk-control-pair .lk-button:first-child {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.lk-control-pair .lk-device-trigger {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+.lk-control-bar button:hover,
+.lk-button:hover {
+  background: hsl(var(--muted) / 0.85) !important;
+  transform: translateY(-1px) !important; /* Subtle lift effect */
+}
+
+.lk-control-bar button.lk-button-active,
+.lk-button.lk-button-active {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important; /* Enhanced shadow for active state */
+}
+
+/* Reverted chat-pin behavior: let control bar order follow component defaults */
+/* If needed, specific positioning can be reintroduced later. */
+
+/* Participants Panel */
+.lk-participants-panel {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 56px !important; /* Match reduced control bar height */
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  overflow-y: auto !important;
+  z-index: 20 !important;
+}
+
+.participant-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.75rem 1rem !important;
+  gap: 0.75rem !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  min-height: 56px !important;
+}
+
+.participant-item:hover {
+  background: hsl(var(--muted) / 0.5) !important;
+}
+
+.participant-name {
+  min-width: 140px !important;
+  max-width: 140px !important;
+  font-size: 0.875rem !important;
+  color: hsl(var(--foreground)) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.participant-status {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-wrap: nowrap !important;
+}
+
+.participant-controls {
+  display: flex !important;
+  gap: 0.25rem !important;
+}
+
+/* Video Tiles */
+.lk-participant-tile {
+  border-radius: 0.5rem !important;
+  overflow: hidden !important;
+  border: 1px solid hsl(var(--border)) !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 16/9 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lk-participant-metadata {
+  background: hsl(var(--background) / 0.8) !important;
+  backdrop-filter: blur(4px) !important;
+  color: hsl(var(--foreground)) !important;
+  padding: 0.5rem !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Focus Layout */
+.lk-focus-layout {
+  background: hsl(var(--background)) !important;
+}
+
+/* Grid Layout */
+.lk-grid-layout {
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 1fr) !important;
+  align-content: stretch !important;
+  justify-items: stretch !important;
+  justify-content: stretch !important;
+}
+
+/* Dynamic participant count layouts */
+
+/* 1 participant - Full screen */
+.lk-grid-layout:has(.lk-participant-tile:only-child) {
+  grid-template-columns: minmax(400px, 1fr) !important;
+  grid-template-rows: minmax(300px, 1fr) !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 2 participants - Side by side, centered */
+.lk-grid-layout > .lk-participant-tile:nth-child(2):last-child {
+  grid-column: auto !important;
+}
+
+.lk-grid-layout:has(> .lk-participant-tile:nth-last-child(2)) .lk-participant-tile:nth-child(n) {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+/* 2 participants - Specific layout */
+[data-participant-count="2"] .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1300px !important;
+  height: 100% !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+}
+
+/* 2 participants - Tile sizing */
+[data-participant-count="2"] .lk-participant-tile {
+  width: 100% !important;
+  max-width: 600px !important;
+  height: auto !important;
+  aspect-ratio: 16/9 !important;
+}
+
+/* 3-4 participants - 2x2 grid, centered */
+[data-participant-count="3"] .lk-grid-layout,
+[data-participant-count="4"] .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  width: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+}
+
+/* 3 participants - Adjust last item to center */
+[data-participant-count="3"] .lk-grid-layout .lk-participant-tile:nth-child(3) {
+  grid-column: 1 / -1 !important;
+  width: 50% !important;
+  margin: 0 auto !important;
+}
+
+/* 5-6 participants - 3 column grid */
+[data-participant-count="5"] .lk-grid-layout,
+[data-participant-count="6"] .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* 7-9 participants - 3x3 grid */
+[data-participant-count="7"] .lk-grid-layout,
+[data-participant-count="8"] .lk-grid-layout,
+[data-participant-count="9"] .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* 10+ participants - Auto fit with minimum size */
+[data-participant-count="10"] .lk-grid-layout,
+[data-participant-count="11"] .lk-grid-layout,
+[data-participant-count="12"] .lk-grid-layout,
+[data-participant-count="13"] .lk-grid-layout,
+[data-participant-count="14"] .lk-grid-layout,
+[data-participant-count="15"] .lk-grid-layout,
+[data-participant-count="16"] .lk-grid-layout {
+  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 150px) !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* Participant tile sizing */
+.lk-participant-tile {
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  aspect-ratio: 16/9 !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure video elements have no spacing */
+.lk-participant-tile video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0.25rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* Ensure all child elements of participant tiles have no spacing */
+.lk-participant-tile * {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.lk-chat::-webkit-scrollbar,
+.lk-participant-list::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.lk-chat::-webkit-scrollbar-track,
+.lk-participant-list::-webkit-scrollbar-track {
+  background: hsl(var(--muted)) !important;
+}
+
+.lk-chat::-webkit-scrollbar-thumb,
+.lk-participant-list::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3) !important;
+  border-radius: 4px !important;
+}
+
+.lk-chat::-webkit-scrollbar-thumb:hover,
+.lk-participant-list::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5) !important;
+}
+
+/* ParticipantCounter wrapper - only add sizing */
+[data-participant-count] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ==================== FULLSCREEN LAYOUT STYLES ==================== */
+
+/* Main fullscreen container */
+.fullscreen-layout-container {
+  display: grid !important;
+  grid-template-columns: 1fr 380px !important;
+  grid-template-rows: 1fr 64px !important; /* Match restored control bar height */
+  height: 100vh !important; /* Explicit viewport height */
+  width: 100vw !important; /* Explicit viewport width */
+  overflow: hidden !important;
+  position: relative !important;
+  background: hsl(var(--background)) !important;
+}
+
+/* Sidebar hidden state - video takes full width */
+.fullscreen-layout-container.sidebar-hidden {
+  grid-template-columns: 1fr !important;
+}
+
+/* Main video area - centered with perfect alignment */
+.fullscreen-video-main {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: hsl(var(--background)) !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Ensure VideoConference fills the main area completely */
+.fullscreen-video-main .lk-video-conference {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure RoleBasedVideoLayout fills the video conference area */
+.fullscreen-video-main .lk-video-conference > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure FocusLayout fills available space */
+.role-based-focus-layout .lk-focus-layout {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  flex: 1 !important;
+}
+
+/* Ensure FocusLayoutContainer fills available space */
+.lk-focus-layout-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Single Swamiji full screen layout */
+.single-swamiji-fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.single-swamiji-fullscreen .lk-focus-layout-container {
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 !important;
+}
+
+/* Ensure GridLayout itself fills the container */
+.role-based-grid-container .lk-grid-layout {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  display: grid !important;
+  place-items: stretch !important;
+  grid-template-columns: repeat(auto-fit, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 1fr) !important;
+}
+
+/* Override any default LiveKit GridLayout height constraints */
+.lk-grid-layout {
+  max-height: none !important;
+  min-height: 100% !important;
+}
+
+/* Fullscreen grid layouts with dynamic alignment based on participant count */
+
+/* 1 participant in fullscreen - full area */
+[data-fullscreen="true"][data-participant-count="1"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2 participants in fullscreen - perfectly centered side by side */
+[data-fullscreen="true"][data-participant-count="2"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  gap: 1rem !important; /* Reduced gap for tighter layout */
+  padding: 1rem !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  align-items: center !important;
+  justify-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* 2 participants in fullscreen - tile sizing */
+[data-fullscreen="true"][data-participant-count="2"] .lk-participant-tile {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16/9 !important;
+}
+
+/* 3-4 participants in fullscreen - 2x2 centered */
+[data-fullscreen="true"][data-participant-count="3"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="4"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+/* 3 participants - center the last one */
+[data-fullscreen="true"][data-participant-count="3"] .fullscreen-video-main .lk-participant-tile:nth-child(3) {
+  grid-column: 1 / -1 !important;
+  width: 50% !important;
+  margin: 0 auto !important;
+}
+
+/* 5-6 participants in fullscreen - 3 column */
+[data-fullscreen="true"][data-participant-count="5"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="6"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 0.5rem !important;
+  padding: 0.5rem !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+/* 7-9 participants in fullscreen - 3x3 */
+[data-fullscreen="true"][data-participant-count="7"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="8"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="9"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+/* Right sidebar containing panels */
+.fullscreen-sidebar-right {
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  z-index: 20 !important;
+  min-width: 380px !important;
+  max-width: 380px !important;
+  width: 380px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+.fullscreen-sidebar-right.hidden {
+  display: none !important;
+}
+
+/* Sidebar header with toggle buttons - dynamic equal width allocation */
+.fullscreen-sidebar-header {
+  display: flex !important;
+  width: 100% !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--muted)) !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Make all direct children (buttons and containers) equal width */
+.fullscreen-sidebar-header > * {
+  flex: 1 !important;
+  display: flex !important;
+  position: relative !important;
+}
+
+/* Ensure buttons within containers take full width */
+.fullscreen-sidebar-header > * > .fullscreen-sidebar-btn {
+  flex: 1 !important;
+  width: 100% !important;
+  padding: 0.75rem 1rem !important;
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  cursor: pointer !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Standalone buttons (like Participants) */
+.fullscreen-sidebar-header > .fullscreen-sidebar-btn {
+  padding: 0.75rem 1rem !important;
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  cursor: pointer !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.fullscreen-sidebar-btn:hover {
+  background: hsl(var(--muted) / 0.8) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.fullscreen-sidebar-btn.active {
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--primary)) !important;
+  border-bottom-color: hsl(var(--primary)) !important;
+}
+
+/* Unread count badge positioning */
+.fullscreen-sidebar-header .absolute {
+  position: absolute !important;
+  top: 0.25rem !important;
+  right: 0.25rem !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Ensure fullscreen panel takes full available height */
+.fullscreen-panel {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  display: none !important;
+  flex-direction: column !important;
+  background: hsl(var(--background)) !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+.fullscreen-panel.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  flex: 0 !important;
+}
+
+.fullscreen-panel.visible {
+  display: flex !important;
+  flex-direction: column !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 1 1 auto !important;
+}
+
+/* Bottom controls bar */
+.fullscreen-controls-bottom {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  z-index: 30 !important;
+  width: 100% !important;
+  height: 64px !important; /* Restore original height */
+  overflow: hidden !important;
+}
+
+/* Ensure control bar fills the bottom area */
+.fullscreen-controls-bottom .lk-control-bar {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* Adjust participants panel for fullscreen */
+.fullscreen-panel .lk-participants-panel {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  border-left: none !important;
+  z-index: auto !important;
+  overflow-y: hidden !important;
+  overflow-x: hidden !important;
+}
+
+/* Adjust chat panel for fullscreen */
+.fullscreen-panel .lk-chat-panel-wrapper {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  border-left: none !important;
+  z-index: auto !important;
+}
+
+/* Grid layout adjustments for fullscreen */
+.fullscreen-video-main .lk-grid-layout {
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* Participant tiles in fullscreen should maintain aspect ratio */
+.fullscreen-video-main .lk-participant-tile {
+  border-radius: 0.25rem !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* RaisedHandsIndicator positioning in fullscreen */
+.fullscreen-video-main .raised-hands-indicator {
+  position: absolute !important;
+  top: 1.5rem !important;
+  left: 1.5rem !important;
+  z-index: 25 !important;
+  display: flex !important;
+}
+
+/* ===== ROLE-BASED VIDEO LAYOUTS ===== */
+
+/* Dominant speaker layout (one Swamiji fullscreen) */
+.role-based-focus-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.role-based-focus-layout .lk-focus-layout {
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 80% !important;
+}
+
+.minimized-participants {
+  height: 20% !important;
+  min-height: 20% !important;
+  max-height: 20% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: hsl(var(--background)) !important;
+  padding: 10px !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.minimized-participants .lk-grid-layout {
+  height: calc(100% - 20px) !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  display: flex !important;
+  gap: 0 !important;
+  flex-wrap: nowrap !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+
+.minimized-participants .lk-participant-tile {
+  width: auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+  border-radius: 0.5rem !important;
+  object-fit: cover !important;
+}
+
+/* Swamiji split view (multiple Swamijis) */
+.swamiji-split-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.swamiji-main-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  height: 80% !important;
+}
+
+.swamiji-main-grid .lk-grid-layout {
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2 Swamijis - side by side */
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+}
+
+/* 3-4 Swamijis - 2x2 grid */
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(3)),
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+}
+
+/* Reverted chat-pin behavior: let control bar order follow component defaults */
+/* If needed, specific positioning can be reintroduced later. */
+
+/* Participants Panel */
+.lk-participants-panel {
+  position: absolute !important;
+  right: 0 !important;
+  top: 0 !important;
+  bottom: 72px !important;
+  width: 380px !important;
+  background: hsl(var(--background)) !important;
+  border-left: 1px solid hsl(var(--border)) !important;
+  overflow-y: auto !important;
+  z-index: 20 !important;
+}
+
+.participant-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.75rem 1rem !important;
+  gap: 0.75rem !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  min-height: 56px !important;
+}
+
+.participant-item:hover {
+  background: hsl(var(--muted) / 0.5) !important;
+}
+
+.participant-name {
+  min-width: 140px !important;
+  max-width: 140px !important;
+  font-size: 0.875rem !important;
+  color: hsl(var(--foreground)) !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.participant-status {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  flex-wrap: nowrap !important;
+}
+
+.participant-controls {
+  display: flex !important;
+  gap: 0.25rem !important;
+}
+
+/* Video Tiles */
+.lk-participant-tile {
+  border-radius: 0.75rem !important;
+  overflow: hidden !important;
+  border: 1px solid hsl(var(--border)) !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 16/9 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.lk-participant-metadata {
+  background: hsl(var(--background) / 0.8) !important;
+  backdrop-filter: blur(4px) !important;
+  color: hsl(var(--foreground)) !important;
+  padding: 0.5rem !important;
+  border-radius: 0.5rem !important;
+}
+
+/* Focus Layout */
+.lk-focus-layout {
+  background: hsl(var(--background)) !important;
+}
+
+/* Grid Layout */
+.lk-grid-layout {
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 1fr) !important;
+  align-content: stretch !important;
+  justify-items: stretch !important;
+  justify-content: stretch !important;
+}
+
+/* Dynamic participant count layouts */
+
+/* 1 participant - Full screen */
+.lk-grid-layout:has(.lk-participant-tile:only-child) {
+  grid-template-columns: minmax(400px, 1fr) !important;
+  grid-template-rows: minmax(300px, 1fr) !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* 2 participants - Side by side, centered */
+.lk-grid-layout > .lk-participant-tile:nth-child(2):last-child {
+  grid-column: auto !important;
+}
+
+.lk-grid-layout:has(> .lk-participant-tile:nth-last-child(2)) .lk-participant-tile:nth-child(n) {
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+/* 2 participants - Specific layout */
+[data-participant-count="2"] .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1300px !important;
+  height: 100% !important;
+  width: 100% !important;
+  align-items: center !important;
+  justify-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+}
+
+/* 2 participants - Tile sizing */
+[data-participant-count="2"] .lk-participant-tile {
+  width: 100% !important;
+  max-width: 600px !important;
+  height: auto !important;
+  aspect-ratio: 16/9 !important;
+}
+
+/* 3-4 participants - 2x2 grid, centered */
+[data-participant-count="3"] .lk-grid-layout,
+[data-participant-count="4"] .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  width: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-items: stretch !important;
+}
+
+/* 3 participants - Adjust last item to center */
+[data-participant-count="3"] .lk-grid-layout .lk-participant-tile:nth-child(3) {
+  grid-column: 1 / -1 !important;
+  width: 50% !important;
+  margin: 0 auto !important;
+}
+
+/* 5-6 participants - 3 column grid */
+[data-participant-count="5"] .lk-grid-layout,
+[data-participant-count="6"] .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* 7-9 participants - 3x3 grid */
+[data-participant-count="7"] .lk-grid-layout,
+[data-participant-count="8"] .lk-grid-layout,
+[data-participant-count="9"] .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* 10+ participants - Auto fit with minimum size */
+[data-participant-count="10"] .lk-grid-layout,
+[data-participant-count="11"] .lk-grid-layout,
+[data-participant-count="12"] .lk-grid-layout,
+[data-participant-count="13"] .lk-grid-layout,
+[data-participant-count="14"] .lk-grid-layout,
+[data-participant-count="15"] .lk-grid-layout,
+[data-participant-count="16"] .lk-grid-layout {
+  grid-template-columns: repeat(4, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 150px) !important;
+  gap: 0 !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+
+/* Participant tile sizing */
+.lk-participant-tile {
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  border: none !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  aspect-ratio: 16/9 !important;
+  min-height: 150px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Ensure video elements have no spacing */
+.lk-participant-tile video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0.25rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+/* Ensure all child elements of participant tiles have no spacing */
+.lk-participant-tile * {
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+.lk-chat::-webkit-scrollbar,
+.lk-participant-list::-webkit-scrollbar {
+  width: 8px !important;
+}
+
+.lk-chat::-webkit-scrollbar-track,
+.lk-participant-list::-webkit-scrollbar-track {
+  background: hsl(var(--muted)) !important;
+}
+
+.lk-chat::-webkit-scrollbar-thumb,
+.lk-participant-list::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3) !important;
+  border-radius: 4px !important;
+}
+
+.lk-chat::-webkit-scrollbar-thumb:hover,
+.lk-participant-list::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5) !important;
+}
+
+/* ParticipantCounter wrapper - only add sizing */
+[data-participant-count] {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ==================== FULLSCREEN LAYOUT STYLES ==================== */
+
+/* Main fullscreen container */
+.fullscreen-layout-container {
+  display: grid !important;
+  grid-template-columns: 1fr 380px !important;
+  grid-template-rows: 1fr 60px !important; /* Reduced control bar height from 72px to 60px */
+  height: 100vh !important; /* Explicit viewport height */
+  width: 100vw !important; /* Explicit viewport width */
+  overflow: hidden !important;
+  position: relative !important;
+  background: hsl(var(--background)) !important;
+}
+
+/* Sidebar hidden state - video takes full width */
+.fullscreen-layout-container.sidebar-hidden {
+  grid-template-columns: 1fr !important;
+}
+
+/* Main video area - takes up left and center space */
+.fullscreen-video-main {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: hsl(var(--background)) !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+/* Ensure VideoConference fills the main area completely */
+.fullscreen-video-main .lk-video-conference {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure RoleBasedVideoLayout fills the video conference area */
+.fullscreen-video-main .lk-video-conference > div {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+/* Ensure FocusLayout fills available space */
+.role-based-focus-layout .lk-focus-layout {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  flex: 1 !important;
+}
+
+/* Ensure FocusLayoutContainer fills available space */
+.lk-focus-layout-container {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Single Swamiji full screen layout */
+.single-swamiji-fullscreen {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.single-swamiji-fullscreen .lk-focus-layout-container {
+  width: 100% !important;
+  height: 100% !important;
+  flex: 1 !important;
+}
+
+/* Ensure GridLayout itself fills the container */
+.role-based-grid-container .lk-grid-layout {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  max-height: 100% !important;
+  display: grid !important;
+  place-items: stretch !important;
+  grid-template-columns: repeat(auto-fit, 1fr) !important;
+  grid-template-rows: repeat(auto-fit, 1fr) !important;
+}
+
+/* Override any default LiveKit GridLayout height constraints */
+.lk-grid-layout {
+  max-height: none !important;
+  min-height: 100% !important;
+}
+
+/* Fullscreen grid layouts with dynamic alignment based on participant count */
+
+/* 1 participant in fullscreen - full area */
+[data-fullscreen="true"][data-participant-count="1"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: 1fr !important;
+  grid-template-rows: 1fr !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2 participants in fullscreen - perfectly centered side by side */
+[data-fullscreen="true"][data-participant-count="2"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+  gap: 1.5rem !important;
+  padding: 1.5rem !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  align-items: center !important;
+  justify-items: center !important;
+  align-content: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* 2 participants in fullscreen - tile sizing */
+[data-fullscreen="true"][data-participant-count="2"] .lk-participant-tile {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16/9 !important;
+}
+
+/* 3-4 participants in fullscreen - 2x2 centered */
+[data-fullscreen="true"][data-participant-count="3"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="4"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+
+/* 3 participants - center the last one */
+[data-fullscreen="true"][data-participant-count="3"] .fullscreen-video-main .lk-participant-tile:nth-child(3) {
+  grid-column: 1 / -1 !important;
+  width: 50% !important;
+  margin: 0 auto !important;
+}
+
+/* 5-6 participants in fullscreen - 3 column */
+[data-fullscreen="true"][data-participant-count="5"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="6"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+  gap: 0.5rem !important;
+  padding: 0.5rem !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+/* 7-9 participants in fullscreen - 3x3 */
+[data-fullscreen="true"][data-participant-count="7"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="8"] .fullscreen-video-main .lk-grid-layout,
+[data-fullscreen="true"][data-participant-count="9"] .fullscreen-video-main .lk-grid-layout {
+  grid-template-columns: repeat(3, 1fr) !important;
+  grid-template-rows: repeat(3, 1fr) !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+}
+
+/* Right sidebar containing panels - DUPLICATE REMOVED, see line ~1562 */
+
+/* Sidebar header with toggle buttons */
+.fullscreen-sidebar-header {
+  display: flex !important;
+  gap: 0 !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  background: hsl(var(--muted)) !important;
+  flex-shrink: 0 !important;
+}
+
+.fullscreen-sidebar-btn {
+  flex: 1 !important;
+  padding: 0.75rem !important;
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--muted-foreground)) !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  cursor: pointer !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+}
+
+.fullscreen-sidebar-btn:hover {
+  background: hsl(var(--muted) / 0.8) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+.fullscreen-sidebar-btn.active {
+  background: hsl(var(--background)) !important;
+  color: hsl(var(--primary)) !important;
+  border-bottom-color: hsl(var(--primary)) !important;
+}
+
+/* Panel styling within sidebar */
+.fullscreen-panel {
+  position: relative !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  flex: 1 1 auto !important;
+  display: none !important;
+  flex-direction: column !important;
+  background: hsl(var(--background)) !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+}
+
+.fullscreen-panel.hidden {
+  display: none !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  flex: 0 !important;
+}
+
+.fullscreen-panel.visible {
+  display: flex !important;
+  flex-direction: column !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  flex: 1 1 auto !important;
+}
+
+/* Ensure chat panel content is properly structured for form positioning */
+.fullscreen-panel .lk-chat-panel-content {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* FORCE the LiveKit Chat component to take full height in fullscreen */
+.fullscreen-panel .lk-chat-panel-content .lk-chat {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  flex: 1 1 auto !important; /* Make it grow to fill available space */
+  min-height: 0 !important; /* Allow shrinking */
+}
+
+/* Force chat messages to grow and fill entire available space in fullscreen */
+.fullscreen-panel .lk-chat-panel-content .lk-chat .lk-chat-messages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-height: 0 !important;
+  height: 100% !important; /* Take full height of parent */
+  width: 100% !important;
+}
+
+.fullscreen-panel .lk-chat-panel-content .lk-chat .lk-chat-form {
+  flex-shrink: 0 !important;
+  margin-top: auto !important;
+  position: relative !important;
+}
+
+/* Ensure fullscreen panel content takes full available height */
+.fullscreen-panel .lk-chat-panel-content {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+  flex: 1 1 auto !important; /* Grow to fill parent */
+  min-height: 0 !important;
+}
+
+/* Chat messages should grow and form should stick to bottom */
+.fullscreen-panel .lk-chat-messages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  min-height: 0 !important;
+}
+
+/* Chat form positioned at bottom using flex margin-top: auto */
+.fullscreen-panel .lk-chat-form {
+  flex-shrink: 0 !important;
+  margin-top: auto !important;
+  position: relative !important;
+  background: hsl(var(--background)) !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  padding: 0.75rem !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+}
+
+/* Chat messages area grows to fill available space */
+.fullscreen-panel .lk-chat-messages {
+  flex: 1 1 auto !important;
+  overflow-y: auto !important;
+  min-height: 0 !important;
+  width: 100% !important;
+}
+
+/* Bottom controls bar */
+.fullscreen-controls-bottom {
+  grid-column: 1 / -1 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  z-index: 30 !important;
+  width: 100% !important;
+  height: 60px !important; /* Reduced from 72px */
+  overflow: hidden !important;
+}
+
+/* Ensure control bar fills the bottom area */
+.fullscreen-controls-bottom .lk-control-bar {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* Adjust participants panel for fullscreen */
+.fullscreen-panel .lk-participants-panel {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  border-left: none !important;
+  z-index: auto !important;
+  overflow-y: hidden !important;
+  overflow-x: hidden !important;
+}
+
+/* Adjust chat panel for fullscreen */
+.fullscreen-panel .lk-chat-panel-wrapper {
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: auto !important;
+  border-left: none !important;
+  z-index: auto !important;
+}
+
+/* Grid layout adjustments for fullscreen */
+.fullscreen-video-main .lk-grid-layout {
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* Participant tiles in fullscreen should maintain aspect ratio */
+.fullscreen-video-main .lk-participant-tile {
+  border-radius: 0.25rem !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+/* RaisedHandsIndicator positioning in fullscreen */
+.fullscreen-video-main .raised-hands-indicator {
+  position: absolute !important;
+  top: 1.5rem !important;
+  left: 1.5rem !important;
+  z-index: 25 !important;
+  display: flex !important;
+}
+
+/* ===== ROLE-BASED VIDEO LAYOUTS ===== */
+
+/* Dominant speaker layout (one Swamiji fullscreen) */
+.role-based-focus-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.role-based-focus-layout .lk-focus-layout {
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  height: 80% !important;
+}
+
+.minimized-participants {
+  height: 20% !important;
+  min-height: 20% !important;
+  max-height: 20% !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: hsl(var(--background)) !important;
+  padding: 10px !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.minimized-participants .lk-grid-layout {
+  height: calc(100% - 20px) !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  display: flex !important;
+  gap: 0 !important;
+  flex-wrap: nowrap !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+
+.minimized-participants .lk-participant-tile {
+  width: auto !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  flex-shrink: 0 !important;
+  border-radius: 0.5rem !important;
+  object-fit: cover !important;
+}
+
+/* Swamiji split view (multiple Swamijis) */
+.swamiji-split-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.swamiji-main-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  height: 80% !important;
+}
+
+.swamiji-main-grid .lk-grid-layout {
+  width: 100% !important;
+  height: 100% !important;
+  display: grid !important;
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2 Swamijis - side by side */
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(2):last-child) {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: 1fr !important;
+}
+
+/* 3-4 Swamijis - 2x2 grid */
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(3)),
+.swamiji-main-grid .lk-grid-layout:has(.lk-participant-tile:nth-child(4):last-child) {
+  grid-template-columns: repeat(2, 1fr) !important;
+  grid-template-rows: repeat(2, 1fr) !important;
+}
+
+
+
+

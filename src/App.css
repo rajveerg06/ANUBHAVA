@@ -1,0 +1,225 @@
+#root {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Prevent Chrome tab-restore repaint flashes by suppressing animated style changes briefly. */
+.tab-restore-stabilizing *,
+.tab-restore-stabilizing *::before,
+.tab-restore-stabilizing *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Hide LiveKit Focus Toggle Button */
+.lk-focus-toggle-button {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Force layout to recalculate on resize - fixes DevTools opening/closing issue */
+* {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+  scrollbar-gutter: stable !important;
+  max-width: 100% !important;
+}
+
+#root {
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+/* Override Tailwind container to NOT center */
+.container {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+main {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Ensure flex containers don't constrain width */
+[class*="flex"] {
+  max-width: 100% !important;
+}
+
+/* Ensure grid containers don't constrain width */
+[class*="grid"] {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Force flex layout to work correctly */
+.fullscreen-layout-container {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  overflow: hidden !important;
+}
+
+.fullscreen-video-main {
+  flex: 0 0 60% !important;
+  overflow: hidden !important;
+  min-height: 0 !important;
+  height: 60% !important;
+}
+
+/* Carousel MUST stay 40% and not grow */
+[style*="flex: 0 0 40%"] {
+  flex: 0 0 40% !important;
+  overflow: auto !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  height: 40% !important;
+}
+
+/* Ensure ParticipantTile respects container size - don't expand beyond parent */
+.lk-participant-tile,
+.lk-participant {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  flex-shrink: 1 !important;
+  flex-grow: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Ensure video container respects parent boundaries */
+.lk-video-container {
+  width: 100% !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+.lk-video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* Ensure video elements cover the tile */
+video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  flex-shrink: 1 !important;
+}
+
+/* Fix carousel overlay issue - ensure proper layout stacking */
+.fullscreen-layout-container {
+  position: relative !important;
+  z-index: 0 !important;
+}
+
+.fullscreen-video-main {
+  position: relative !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Ensure carousel doesn't overflow or overlay main video */
+
+/* Lock root to viewport - prevent flex from recalculating */
+#root {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Strict main video height constraint */
+div[style*="flex: '0 0 60%'"],
+div[style*="flex: 0 0 60%"] {
+  height: 60% !important;
+  max-height: 60% !important;
+  flex-basis: 60% !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+}
+
+/* Strict carousel height constraint */
+div[style*="flex: '0 0 40%'"],
+div[style*="flex: 0 0 40%"] {
+  height: 40% !important;
+  max-height: 40% !important;
+  flex-basis: 40% !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+}
+[style*="flex: 0 0 40%"] {
+  position: relative !important;
+  z-index: 1 !important;
+  overflow: visible !important;
+}

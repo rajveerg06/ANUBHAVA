@@ -1,0 +1,61 @@
+project_id = "smhhqcajfxmbvvsuumyn"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+api_url = "http://127.0.0.1:54321"
+
+[inbucket]
+enabled = true
+port = 54324
+pop3_port = 54110
+smtp_port = 54125
+
+[storage]
+enabled = true
+port = 54325
+image_transformation_enabled = true
+
+[auth]
+enabled = true
+port = 54326
+site_url = "http://127.0.0.1:3000"
+additional_redirect_urls = ["https://127.0.0.1:3000"]
+jwt_expiry = 3600
+enable_signup = true
+enable_email_confirmations = false
+enable_email_change_confirmations = false
+enable_phone_confirmations = false
+
+[functions.ai-scripture-assistant]
+verify_jwt = false
+
+[functions.ai-question-analyzer]
+verify_jwt = true
+
+[functions.ai-spiritual-guidance]
+verify_jwt = false
+
+[functions.auto-end-sessions]
+verify_jwt = false
+
+[functions.livekit-token]
+verify_jwt = true
+
+[functions.notify-event-created]
+verify_jwt = false
+
+[functions.check-upcoming-events]
+verify_jwt = false

@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Anubhava Mantapa Design System - Spiritual & Warm */
+
+@layer base {
+  :root {
+    /* Spiritual Color Palette */
+    --background: 45 40% 98%;
+    --foreground: 25 30% 15%;
+
+    --card: 45 60% 96%;
+    --card-foreground: 25 30% 15%;
+
+    --popover: 45 60% 96%;
+    --popover-foreground: 25 30% 15%;
+
+    /* Primary: Saffron Orange */
+    --primary: 22 85% 58%;
+    --primary-foreground: 45 40% 98%;
+    --primary-glow: 30 90% 65%;
+
+    /* Secondary: Warm Gold */
+    --secondary: 42 75% 85%;
+    --secondary-foreground: 25 40% 20%;
+
+    /* Muted: Warm Cream */
+    --muted: 45 55% 92%;
+    --muted-foreground: 25 25% 50%;
+
+    /* Accent: Deep Maroon */
+    --accent: 0 60% 35%;
+    --accent-foreground: 45 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 40% 98%;
+
+    --border: 42 40% 88%;
+    --input: 42 40% 88%;
+    --ring: 22 85% 58%;
+
+    /* Spiritual Gradients */
+    --gradient-sunrise: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-divine: linear-gradient(180deg, hsl(var(--primary) / 0.1), hsl(var(--secondary) / 0.2));
+    --gradient-sacred: linear-gradient(45deg, hsl(var(--accent)), hsl(var(--primary)));
+
+    /* Sacred Shadows */
+    --shadow-divine: 0 10px 30px -5px hsl(var(--primary) / 0.2);
+    --shadow-sacred: 0 20px 40px -10px hsl(var(--primary) / 0.15);
+    --shadow-gentle: 0 4px 12px -2px hsl(var(--primary) / 0.1);
+
+    /* Animations */
+    --transition-sacred: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-gentle: all 0.3s ease-in-out;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark theme with warm spiritual colors */
+    --background: 25 20% 8%;
+    --foreground: 45 40% 95%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 45 40% 95%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 45 40% 95%;
+
+    --primary: 22 85% 58%;
+    --primary-foreground: 25 20% 8%;
+    --primary-glow: 30 90% 65%;
+
+    --secondary: 42 40% 25%;
+    --secondary-foreground: 45 40% 95%;
+
+    --muted: 25 25% 18%;
+    --muted-foreground: 45 20% 65%;
+
+    --accent: 0 60% 45%;
+    --accent-foreground: 45 40% 95%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 45 40% 95%;
+
+    --border: 25 25% 20%;
+    --input: 25 25% 20%;
+    --ring: 22 85% 58%;
+
+    /* Dark gradients */
+    --gradient-sunrise: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-divine: linear-gradient(180deg, hsl(var(--primary) / 0.2), hsl(var(--secondary) / 0.3));
+    --gradient-sacred: linear-gradient(45deg, hsl(var(--accent)), hsl(var(--primary)));
+
+    --sidebar-background: 25 20% 10%;
+    --sidebar-foreground: 45 40% 85%;
+    --sidebar-primary: 22 85% 58%;
+    --sidebar-primary-foreground: 25 20% 8%;
+    --sidebar-accent: 25 25% 15%;
+    --sidebar-accent-foreground: 45 40% 85%;
+    --sidebar-border: 25 25% 18%;
+    --sidebar-ring: 22 85% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}

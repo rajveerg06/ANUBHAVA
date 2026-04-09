@@ -1,0 +1,47 @@
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sun rays -->
+  <line x1="200" y1="40" x2="200" y2="80" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="200" y1="320" x2="200" y2="360" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="40" y1="200" x2="80" y2="200" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="320" y1="200" x2="360" y2="200" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  
+  <line x1="75" y1="75" x2="107" y2="107" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="293" y1="293" x2="325" y2="325" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="325" y1="75" x2="293" y2="107" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  <line x1="107" y1="293" x2="75" y2="325" stroke="#FFD700" stroke-width="12" stroke-linecap="round"/>
+  
+  <!-- Sun -->
+  <circle cx="200" cy="100" r="35" fill="#FF6B35"/>
+  <circle cx="180" cy="85" r="6" fill="#B83D23"/>
+  <circle cx="220" cy="85" r="6" fill="#B83D23"/>
+  <circle cx="190" cy="110" r="6" fill="#B83D23"/>
+  <circle cx="210" cy="110" r="6" fill="#B83D23"/>
+  <circle cx="200" cy="105" r="6" fill="#B83D23"/>
+  <circle cx="185" cy="100" r="5" fill="#B83D23"/>
+  <circle cx="215" cy="100" r="5" fill="#B83D23"/>
+  
+  <!-- Book pages (yellow) -->
+  <path d="M 140 140 Q 140 120 160 110 L 240 110 Q 260 120 260 140 L 260 200 Q 200 220 140 200 Z" fill="#FFD700" stroke="none"/>
+  <path d="M 140 140 Q 140 120 160 110 L 200 100 L 240 110 Q 260 120 260 140 L 260 180 Q 200 200 140 180 Z" fill="#FFED4E" stroke="none"/>
+  
+  <!-- Book spine (dark blue) -->
+  <path d="M 160 110 L 200 100 L 200 230 L 160 240 Z" fill="#1E40AF" stroke="none"/>
+  <path d="M 240 110 L 200 100 L 200 230 L 240 240 Z" fill="#3B82F6" stroke="none"/>
+  
+  <!-- Lotus flower - outer petals (pink) -->
+  <ellipse cx="140" cy="240" rx="50" ry="70" fill="#FF1493" transform="rotate(-35 140 240)"/>
+  <ellipse cx="260" cy="240" rx="50" ry="70" fill="#FF1493" transform="rotate(35 260 240)"/>
+  <ellipse cx="110" cy="310" rx="40" ry="60" fill="#FF1493" transform="rotate(-20 110 310)"/>
+  <ellipse cx="290" cy="310" rx="40" ry="60" fill="#FF1493" transform="rotate(20 290 310)"/>
+  <ellipse cx="200" cy="340" rx="50" ry="50" fill="#FF1493"/>
+  
+  <!-- Lotus flower - inner petals/cup (lighter pink) -->
+  <ellipse cx="200" cy="240" rx="80" ry="90" fill="#FF69B4"/>
+  
+  <!-- Lotus flower - center stamen (deepest pink) -->
+  <ellipse cx="200" cy="260" rx="60" ry="70" fill="#FF1493"/>
+  
+  <!-- Lotus white details -->
+  <ellipse cx="160" cy="250" rx="25" ry="40" fill="white" opacity="0.6"/>
+  <ellipse cx="240" cy="250" rx="25" ry="40" fill="white" opacity="0.6"/>
+</svg>
