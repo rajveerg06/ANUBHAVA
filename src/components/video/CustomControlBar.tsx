@@ -29,6 +29,7 @@ import {
 import { useMediaDeviceSelect } from '@livekit/components-react';
 import { useHandRaiseContext } from '@/contexts/HandRaiseContext';
 import { VachanasModal } from '@/components/vachanas/VachanasModal';
+import { SanatanaModal } from '@/components/sanatana/SanatanaModal';
 import AnubhavaMandapaLogo from '@/assets/AnubhavaMandapa_Logo.svg';
 import VachanasLotusIcon from '@/assets/VachanasLotus.svg';
 
@@ -53,6 +54,7 @@ export const CustomControlBar = React.memo<CustomControlBarProps>(({ onTogglePar
   const [lastSpeakingToast, setLastSpeakingToast] = React.useState(0);
   const [showExitDialog, setShowExitDialog] = React.useState(false);
   const [vachanasModalOpen, setVachanasModalOpen] = React.useState(false);
+  const [sanatanaModalOpen, setSanatanaModalOpen] = React.useState(false);
   const [isSpeakerAllowed, setIsSpeakerAllowed] = React.useState(false);
   const [isAdminMuted, setIsAdminMuted] = React.useState(false);
   const [isVideoCameraAllowed, setIsVideoCameraAllowed] = React.useState(false);
@@ -836,8 +838,17 @@ export const CustomControlBar = React.memo<CustomControlBarProps>(({ onTogglePar
           </button>
         </div>
 
-        {/* Right: Vachanas Button + Tools Dropdown */}
+        {/* Right: Wisdom Buttons + Tools Dropdown */}
         <div className="flex items-center gap-1">
+          <button
+            onClick={() => setSanatanaModalOpen(true)}
+            className="lk-button"
+            title="Sanatana Wisdom"
+          >
+            <BookOpen className="h-5 w-5 text-amber-500" />
+            <span className="ml-2 font-medium hidden sm:inline">Sanatana</span>
+          </button>
+
           {/* Vachanas Separate Button */}
           <button
             onClick={() => setVachanasModalOpen(true)}
@@ -888,6 +899,7 @@ export const CustomControlBar = React.memo<CustomControlBarProps>(({ onTogglePar
         </div>
       </div>
 
+      <SanatanaModal open={sanatanaModalOpen} onOpenChange={setSanatanaModalOpen} />
       <VachanasModal open={vachanasModalOpen} onOpenChange={setVachanasModalOpen} />
     </>
   );
